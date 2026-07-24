@@ -7,8 +7,3 @@ A Flask web application for:
 - Viewing obituaries
 - SEO optimization
 - Social media sharing
-
-## Install
-
-```bash
-pip install flask flask-sqlalchemy# CAT3
