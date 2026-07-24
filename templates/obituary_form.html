@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title or 'Obituary Management Platform' }}</title>
+    <meta name="description" content="Create and manage obituary entries with a polished, responsive experience.">
+    <meta name="keywords" content="obituary, memorial, remembrance, platform">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero-card">
+            <div>
+                <p class="eyebrow">Obituary Management Platform</p>
+                <h1>Submit a memorial entry</h1>
+                <p class="hero-copy">Create a respectful, searchable obituary with rich metadata for modern sharing.</p>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">New Entry</a>
+                <a href="{{ url_for('view_obituaries') }}">View Obituaries</a>
+            </nav>
+        </header>
+
+        <main class="card-grid">
+            <section class="form-card">
+                <h2>Submission Form</h2>
+                {% if errors %}
+                <div class="error-box" role="alert">
+                    <strong>Please correct the highlighted issues</strong>
+                    <ul>
+                        {% for error in errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <form action="{{ url_for('submit_obituary') }}" method="post" novalidate onsubmit="return validateForm()">
+                    <label for="name">Full Name</label>
+                    <input id="name" name="name" type="text" value="{{ form_data.get('name', '') }}" required>
+
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input id="date_of_birth" name="date_of_birth" type="date" value="{{ form_data.get('date_of_birth', '') }}" required>
+
+                    <label for="date_of_death">Date of Death</label>
+                    <input id="date_of_death" name="date_of_death" type="date" value="{{ form_data.get('date_of_death', '') }}" required>
+
+                    <label for="content">Obituary Content</label>
+                    <textarea id="content" name="content" rows="8" required>{{ form_data.get('content', '') }}</textarea>
+
+                    <label for="author">Author</label>
+                    <input id="author" name="author" type="text" value="{{ form_data.get('author', '') }}" required>
+
+                    <button type="submit">Submit Obituary</button>
+                </form>
+            </section>
+
+            <aside class="info-card">
+                <h3>What this platform does</h3>
+                <ul>
+                    <li>Captures memorial records with strong validation.</li>
+                    <li>Stores entries with unique SEO-friendly slugs.</li>
+                    <li>Displays a responsive archive with pagination.</li>
+                    <li>Supports social sharing and structured data for detail pages.</li>
+                </ul>
+            </aside>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+</body>
+</html>

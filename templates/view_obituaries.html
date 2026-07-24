@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title or 'All Obituaries' }}</title>
+    <meta name="description" content="Browse recent obituary entries from the platform.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero-card compact">
+            <div>
+                <p class="eyebrow">Archive</p>
+                <h1>All Obituaries</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Create Entry</a>
+            </nav>
+        </header>
+
+        <section class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date of Birth</th>
+                        <th>Date of Death</th>
+                        <th>Author</th>
+                        <th>Submission Date</th>
+                        <th>View</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for obituary in records.items %}
+                    <tr>
+                        <td>{{ obituary.name }}</td>
+                        <td>{{ obituary.date_of_birth }}</td>
+                        <td>{{ obituary.date_of_death }}</td>
+                        <td>{{ obituary.author }}</td>
+                        <td>{{ obituary.submission_date.strftime('%Y-%m-%d') }}</td>
+                        <td><a href="{{ url_for('obituary_detail', slug=obituary.slug) }}">Open</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                {% if records.has_prev %}
+                <a href="{{ url_for('view_obituaries', page=records.prev_num) }}">Previous</a>
+                {% endif %}
+                <span>Page {{ records.page }} of {{ records.pages or 1 }}</span>
+                {% if records.has_next %}
+                <a href="{{ url_for('view_obituaries', page=records.next_num) }}">Next</a>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</body>
+</html>
